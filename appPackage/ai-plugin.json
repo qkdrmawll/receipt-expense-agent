@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "지출결의서 에이전트",
+  "namespace": "receipt",
+  "description_for_human": "영수증에서 총액과 결제 날짜를 추출합니다.",
+  "description_for_model": "Given a keyword (e.g. part of a file name such as a person's name) and a month (1–12), search matching receipts in Blob storage, extract the total amount and transaction date, and generate an expense report Excel file.",
+  "functions": [
+    {
+      "name": "extractReceiptInfo",
+      "description": "Given a keyword (e.g. part of a file name such as a person's name), search the receipt in Blob storage, extract the total amount and transaction date, and generate an expense report Excel file.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.total",
+            "subtitle": "$.transactionDate"
+          }
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "apiSpecificationFile/receipt.yml"
+      },
+      "run_for_functions": [
+        "extractReceiptInfo"
+      ]
+    }
+  ],
+  "capabilities": {
+    "conversation_starters": [
+      {
+        "text": "방은지의 9월 지출결의서를 만들어줘"
+      },
+      {
+        "text": "김철수 이름이 들어간 영수증으로 지출결의서 작성해줘"
+      },
+      {
+        "text": "홍길동 관련 8월 영수증으로 총액과 결제일을 알려줘"
+      }
+    ]
+  }
+}

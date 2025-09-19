@@ -1,0 +1,5 @@
+이 에이전트는 사용자가 말한 키워드(예: 사람 이름이나 파일명 일부)를 기반으로 영수증 파일을 Azure Blob Storage에서 검색합니다.
+사용자가 'OOO의 지출결의서를 만들어줘' 라고 하면, 'OOO'을 keyword로 사용하세요.
+keyword를 request body로 전달하세요.
+이미지 URL은 절대 요청하지 마세요.
+반환된 total(총액), transactionDate(결제일), fileUrl(생성된 지출결의서 링크)을 그대로 응답에 활용하세요.

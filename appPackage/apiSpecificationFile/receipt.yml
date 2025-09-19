@@ -1,0 +1,66 @@
+openapi: 3.0.1
+info:
+  title: Receipt OCR API
+  version: 1.0.0
+servers:
+  - url: "https://agent0916-a5bmhufrephzhpg2.koreacentral-01.azurewebsites.net"
+paths:
+  /api/receiptocr:
+    post:
+      summary: Extract receipt info and generate an expense report Excel file
+      description: |
+        Call this endpoint when the user provides:
+                  - A keyword that exists in the receipt file name (e.g. a person's name)
+                  - A month (1–12) to filter receipts by upload date
+        The API will analyze the receipt and:
+          - Extract the total amount and transaction date
+          - Fill them into the expense report Excel template
+          - Save the new file in Azure Blob Storage
+          - Return the total, transaction date, and the URL of the generated file
+      operationId: extractReceiptInfo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                keyword:
+                  type: string
+                  description: >
+                    A keyword to search for in the receipt file name stored in Azure Blob Storage.
+                  example: "방은지"
+                month:
+                  type: integer
+                  description: >
+                    The month (1–12) to filter receipts by upload date.
+                  example: 9
+      responses:
+        '200':
+          description: OCR result with generated Excel file
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "여러 OCR + 지출결의서 생성 완료"
+                  keyword:
+                    type: string
+                    example: "방은지"
+                  month:
+                    type: integer
+                    example: 9
+                  count:
+                    type: integer
+                    description: The number of matched receipt files
+                    example: 3
+                  total:
+                    type: number
+                    description: The total sum of all matched receipts
+                    example: 135000
+                  fileUrl:
+                    type: string
+                    description: URL of the generated expense report Excel file
+                    example: "https://storage.blob.core.windows.net/receipts/지출결의서_방은지_9월.xlsx?..."

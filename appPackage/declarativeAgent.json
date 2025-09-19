@@ -1,0 +1,16 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.4/schema.json",
+    "version": "v1.4",
+    "name": "지출결의서 에이전트",
+    "description": "Declarative agent created with Microsoft 365 Agents Toolkit",
+    "instructions": "$[file('instruction.txt')]",
+    "capabilities": [
+
+    ],
+    "actions": [
+        {
+            "id": "ocr-api-plugin",
+            "file": "ai-plugin.json"
+        }
+  ]
+}
